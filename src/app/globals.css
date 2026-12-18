@@ -129,3 +129,9 @@ body {
   background-repeat: no-repeat;
 }
 main, section { background-color: transparent; }
+/* Solid paper ground with a simple ember glow (no layered gradient). */
+body {
+  background-color: #f4ecdd;
+  background-image: radial-gradient(circle at 85% -10%, rgba(255, 122, 26, 0.22), rgba(255, 122, 26, 0) 55%);
+  background-repeat: no-repeat;
+}
