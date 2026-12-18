@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#f4ecdd', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const fontClasses = [geistSans.variable, geistMono.variable, fraunces.variable].join(' ');
+  const fontClasses = [geistSans.variable, geistMono.variable, fraunces.variable, 'h-full', 'antialiased'].join(' ');
   return (
     <html lang='en' className={fontClasses}>
-      <body className='flex min-h-full flex-col bg-ink font-sans text-fg antialiased'>{children}</body>
+      <body className='flex min-h-full flex-col bg-ink font-sans text-fg'>{children}</body>
     </html>
   );
 }
