@@ -1,31 +1,82 @@
 @import "tailwindcss";
 
+/* Nexus context v4 - editorial fire theme.
+   Warm paper, brown-black ink, flame accent, serif display,
+   ruled lines and near-square corners. Token names unchanged
+   so every component inherits the redesign. */
 @theme inline {
-  --color-ink: #090a0c;
-  --color-panel: #101216;
-  --color-raised: #16191e;
-  --color-hover: #1c2026;
-  --color-line: #22262d;
-  --color-line-strong: #343a44;
-  --color-fg: #eceef1;
-  --color-muted: #a3abb7;
-  --color-faint: #7f8896;
-  --color-accent: #c8f560;
-  --color-accent-dim: #a9d44a;
-  --color-accent-ink: #131a04;
-  --color-danger: #f28b82;
-  --color-warn: #e6bd6e;
+  --color-ink: #f4ecdd;
+  --color-panel: #fbf6ea;
+  --color-raised: #fffaf0;
+  --color-hover: #efe3cd;
+  --color-line: #d9c8a9;
+  --color-line-strong: #1c130c;
+  --color-fg: #1c130c;
+  --color-muted: #5f4c3a;
+  --color-faint: #8a735c;
+  --color-accent: #d93a06;
+  --color-accent-dim: #a82c04;
+  --color-accent-ink: #fff7ea;
+  --color-danger: #b42318;
+  --color-warn: #9a6700;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, 'Times New Roman', serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.9, 0.25, 1) both;
   --animate-fade: fade 0.25s ease-out both;
   --animate-shimmer: shimmer 1.4s linear infinite;
   --animate-pulse-dot: pulse-dot 1.1s ease-in-out infinite;
 }
 
+:root {
+  color-scheme: light;
+  --paper: #f4ecdd;
+  --flame: #d93a06;
+  --ember: #ff7a1a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(255, 122, 26, 0.20), transparent 60%),
+    radial-gradient(900px 500px at -10% 0%, rgba(217, 58, 6, 0.12), transparent 55%),
+    linear-gradient(180deg, #f8f1e2 0%, var(--paper) 320px);
+  color: #1c130c;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h1 { line-height: 0.98; }
+
+::selection { background: var(--flame); color: #fff7ea; }
+
+[class*='rounded-']:not([class*='rounded-full']) { border-radius: 3px !important; }
+
+button { letter-spacing: 0.01em; }
+button:not(:disabled) { cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--flame);
+  outline-offset: 2px;
+}
+
+input, textarea, select { caret-color: var(--flame); }
+input::placeholder, textarea::placeholder { color: #8a735c; }
+
+* { scrollbar-width: thin; scrollbar-color: #c9ae83 transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #c9ae83; border-radius: 8px; }
+
 @keyframes rise {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes fade {
   from { opacity: 0; }
@@ -36,78 +87,55 @@
   to { background-position: -200% 0; }
 }
 @keyframes pulse-dot {
-  0%, 100% { opacity: 0.35; transform: scale(0.85); }
-  50% { opacity: 1; transform: scale(1); }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
 }
-
-html {
-  color-scheme: dark;
-  background: var(--color-ink);
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  background: var(--color-ink);
-  color: var(--color-fg);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  font-feature-settings: "ss01", "cv11";
-}
-
-::selection { background: color-mix(in srgb, var(--color-accent) 35%, transparent); }
-
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-button, [role="button"], summary, label[for], select { cursor: pointer; }
-button:disabled { cursor: not-allowed; }
-
-.skeleton {
-  border-radius: 6px;
-  background: linear-gradient(90deg, var(--color-raised) 25%, var(--color-hover) 50%, var(--color-raised) 75%);
-  background-size: 200% 100%;
-  animation: var(--animate-shimmer);
-}
-
-.backdrop-grid {
-  background-image:
-    radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--color-accent) 9%, transparent), transparent 70%),
-    linear-gradient(to right, color-mix(in srgb, var(--color-line) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-line) 55%, transparent) 1px, transparent 1px);
-  background-size: 100% 100%, 56px 56px, 56px 56px;
-  mask-image: linear-gradient(to bottom, black 30%, transparent 95%);
-}
-
-.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
-
-.wrap-anywhere { overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
-    animation-duration: 0.001ms !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
+/* Restored app utilities, recoloured for paper. */
+html, body { overflow-x: hidden; }
+.backdrop-grid {
+  background-image:
+    linear-gradient(rgba(28, 19, 12, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 19, 12, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.skeleton {
+  background: linear-gradient(90deg, #efe3cd 25%, #fbf6ea 50%, #efe3cd 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.scroll-thin { scrollbar-width: thin; }
+.wrap-anywhere { overflow-wrap: anywhere; }
 
 @media print {
-  html, body { background: #fff !important; color: #111 !important; }
+  body { background: #ffffff; color: #111111; }
   .no-print { display: none !important; }
-  .print-only { display: block !important; }
-  .print-plain {
-    background: #fff !important;
-    color: #111 !important;
-    border-color: #d4d4d8 !important;
-    box-shadow: none !important;
-  }
-  .print-plain * { color: #111 !important; border-color: #d4d4d8 !important; }
-  .print-plain .print-chip { background: #f4f4f5 !important; }
-  section { break-inside: avoid; }
-  @page { margin: 16mm; }
+  a { color: inherit; text-decoration: none; }
 }
-.print-only { display: none; }
+/* Paper ground, explicit so no dark default shows through. */
+html, body { background-color: #f4ecdd; }
+body {
+  background-image:
+    radial-gradient(1100px 520px at 85% -10%, rgba(255, 122, 26, 0.20), rgba(255, 122, 26, 0) 60%),
+    radial-gradient(900px 500px at -10% 0%, rgba(217, 58, 6, 0.12), rgba(217, 58, 6, 0) 55%);
+  background-repeat: no-repeat;
+}
+main, section { background-color: transparent; }
+/* Solid paper ground with a simple ember glow (no layered gradient). */
+body {
+  background-color: #f4ecdd;
+  background-image: radial-gradient(circle at 85% -10%, rgba(255, 122, 26, 0.22), rgba(255, 122, 26, 0) 55%);
+  background-repeat: no-repeat;
+}
+/* Final ground: solid paper, no gradient image. */
+body { background-color: #f4ecdd; background-image: none; }
+/* Notes/code panels sit on paper, not black. */
+pre, code { background-color: #efe3cd; color: #1c130c; }
