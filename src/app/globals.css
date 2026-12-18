@@ -137,3 +137,5 @@ body {
 }
 /* Final ground: solid paper, no gradient image. */
 body { background-color: #f4ecdd; background-image: none; }
+/* Notes/code panels sit on paper, not black. */
+pre, code { background-color: #efe3cd; color: #1c130c; }
