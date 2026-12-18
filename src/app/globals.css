@@ -135,3 +135,5 @@ body {
   background-image: radial-gradient(circle at 85% -10%, rgba(255, 122, 26, 0.22), rgba(255, 122, 26, 0) 55%);
   background-repeat: no-repeat;
 }
+/* Final ground: solid paper, no gradient image. */
+body { background-color: #f4ecdd; background-image: none; }
